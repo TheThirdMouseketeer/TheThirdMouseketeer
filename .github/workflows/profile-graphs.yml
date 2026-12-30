@@ -1,0 +1,35 @@
+name: Profile Contribution Graphs
+
+on:
+  schedule:
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  graphs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate animated snake and 3D skyline SVGs
+        uses: HowardZlh/github-action-shares@v1
+        with:
+          source: user
+          target: TheThirdMouseketeer
+          timezone: Asia/Kolkata
+          snake: classic
+          snake-color: "#059669"
+          snake-color-dark: "#34d399"
+          out-dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish SVGs to output branch
+        uses: crazy-max/ghaction-github-pages@v5
+        with:
+          target_branch: output
+          build_dir: dist
+          keep_history: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
