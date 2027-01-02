@@ -1,0 +1,18 @@
+{
+  "start": "2025-12-28",
+  "end": "2027-01-02",
+  "window": "year",
+  "cropped": false,
+  "firstActive": "2026-12-30",
+  "lastActive": "2027-01-02",
+  "total": 11,
+  "max": 5,
+  "busiest": {
+    "date": "2027-01-02",
+    "count": 5
+  },
+  "activeDays": 3,
+  "longest": 2,
+  "current": 1,
+  "timezone": "Asia/Kolkata"
+}
